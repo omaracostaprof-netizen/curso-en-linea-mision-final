@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exportar evidencias — Física 7</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header><div class="wrap brand">
+  <div>
+    <div style="font-weight:700">Exportar evidencias</div>
+    <div class="small">Curso de Física — Grado 7 (offline) <span class="pill">Énfasis: Didáctica y Diseño de Cursos en Línea</span></div>
+  </div>
+  <span class="badge">HTML5</span>
+</div></header>
+
+<main class="wrap">
+  <div class="card">
+    <h2>Exportación</h2>
+    <p>Genera los archivos para enviar al docente: <strong>CSV</strong> (para Excel) y <strong>reporte imprimible</strong> (Guardar como PDF).</p>
+    <div class="row">
+      <button class="primary" id="btnExportCSV">Exportar CSV</button>
+      <button class="secondary" id="btnReport">Abrir reporte imprimible (PDF)</button>
+      <a class="pill" href="index.html">Volver al inicio</a>
+    </div>
+    <div class="notice warn" style="margin-top:12px">
+      <strong>Importante:</strong> el curso funciona sin internet. Para que el docente tenga evidencia, exporta y envía los archivos.
+    </div>
+  </div>
+</main>
+
+<script src="js/tracking.js"></script>
+<script>
+  const ALL = ["m0","m1-mru","m2-mrua","m3-caida-libre","m4-parabolico","m5-energia"];
+  document.getElementById("btnExportCSV").addEventListener("click", ()=> exportCSV(loadState(), ALL));
+  document.getElementById("btnReport").addEventListener("click", ()=> openPrintableReport(loadState(), ALL));
+</script>
+</body>
+</html>

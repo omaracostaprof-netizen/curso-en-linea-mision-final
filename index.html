@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Curso de Física — Grado 7 (Misión Final) (HTML5 offline)</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+<header>
+  <div class="wrap brand">
+    <div>
+      <div style="font-weight:800">Curso de Física — Grado 7 (Misión Final)</div>
+      <div class="small">Movimiento (MRU, MRUA, Caída libre, Parabólico) y Energía (Ep/Ec) — HTML5 descargable (offline)</div>
+    </div>
+    <span class="badge">HTML5</span>
+    <span class="badge">ADDIE</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Inicio rápido (estudiante)</h2>
+      <p>1) Escribe tus datos y guarda. 2) Abre los módulos en orden. 3) Estudia la teoría, realiza la simulación y la actividad aplicada. 4) Resuelve el quiz y exporta evidencias (CSV/PDF) para entregar al docente.</p>
+<div class="notice ok" style="margin-top:12px">
+  <strong>Misión Final — Énfasis: Didáctica y Diseño de Cursos en Línea</strong><br>
+  <span class="small">
+    Especialización en Didáctica y TIC — Universidad de Cartagena.<br>
+    Docente responsable del recurso: <strong>Omar Acosta Henao</strong>.<br>
+    Producto: curso en línea (formato HTML5 descargable) diseñado con el modelo instruccional <strong>ADDIE</strong>,
+    con actividades, simulaciones, evaluación (quizzes) y seguimiento mediante evidencias exportables.
+  </span>
+</div>
+
+      <div class="card soft">
+        <h3>Datos del estudiante (se guardan en este equipo)</h3>
+        <div class="row">
+          <input id="studentName" placeholder="Nombre completo" style="flex:1;min-width:220px">
+          <input id="studentGroup" placeholder="Grupo (ej. 7A)" style="width:160px">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <input id="studentInstitution" placeholder="Institución" style="flex:1;min-width:220px">
+          <input id="teacherName" placeholder="Docente" style="flex:1;min-width:220px">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="primary" id="btnSaveStudent">Guardar datos</button>
+          <a class="pill" href="exportar.html">Exportar evidencias</a>
+        </div>
+        <div class="small" style="margin-top:8px">Token de sesión (para identificar tu reporte): <strong id="sessionToken"></strong></div>
+      </div>
+
+      <h2>Ruta del curso</h2>
+      <table>
+        <thead><tr><th>Módulo</th><th>Estado</th><th>Mejor quiz</th><th>Intentos</th></tr></thead>
+        <tbody id="modulesTbody"></tbody>
+      </table>
+
+      <h2>Diseño instruccional (modelo ADDIE)</h2>
+<div class="card soft">
+  <h3>A — Análisis</h3>
+  <ul>
+    <li>Población: estudiantes de Grado 7. Necesidad: comprender y aplicar conceptos básicos de movimiento y energía.</li>
+    <li>Contexto: aprendizaje autónomo/mediado por TIC; el recurso funciona offline.</li>
+    <li>Competencias: interpretar magnitudes, tablas y gráficas; resolver situaciones con fórmulas guiadas.</li>
+  </ul>
+  <h3>D — Diseño</h3>
+  <ul>
+    <li>Estructura por módulos (inducción + 5 unidades): teoría breve, simulación, actividad aplicada y quiz.</li>
+    <li>Evaluación: criterio de aprobación recomendado ≥ 70% en quiz + evidencia escrita/captura.</li>
+    <li>Seguimiento: registro local + exportación de reporte PDF y CSV.</li>
+  </ul>
+  <h3>D — Desarrollo</h3>
+  <ul>
+    <li>Implementación en HTML5/CSS/JS, simulaciones en <code>canvas</code>, banco de preguntas por módulo.</li>
+    <li>Rúbricas por módulo para autoevaluación/coevaluación.</li>
+  </ul>
+  <h3>I — Implementación</h3>
+  <ul>
+    <li>Distribución como ZIP: el estudiante descarga, descomprime y abre <code>index.html</code>.</li>
+    <li>Recolección de evidencias: exportación PDF/CSV y envío por el canal institucional.</li>
+  </ul>
+  <h3>E — Evaluación</h3>
+  <ul>
+    <li>Formativa: retroalimentación inmediata en quizzes y notas de evidencia.</li>
+    <li>Sumativa: consolidación de resultados con el CSV y aplicación de la rúbrica.</li>
+  </ul>
+</div>
+
+<div class="footer">
+        <div class="notice warn">
+          <strong>Seguimiento offline:</strong> el progreso se guarda en el navegador (LocalStorage). Si cambias de computador o borras datos del navegador, se pierde el avance. Exporta evidencias al finalizar cada módulo.
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="secondary" id="btnReport">Abrir reporte imprimible (PDF)</button>
+          <button class="secondary" id="btnExportCSV">Exportar CSV</button>
+          <button class="danger" id="btnReset">Reiniciar progreso</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Panel de progreso</h2>
+      <div class="kpi">
+        <div class="box"><div class="small">XP</div><div class="num" id="kpiXP">0</div></div>
+        <div class="box"><div class="small">Nivel</div><div class="num" id="kpiLevel">1</div></div>
+        <div class="box"><div class="small">Completitud</div><div class="num" id="kpiCompletion">0%</div></div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="small">Progreso total</div>
+        <div class="progress"><div id="completionBar"></div></div>
+      </div>
+
+      <h3 style="margin-top:14px">Insignias recientes</h3>
+      <div id="badgeList" class="row" style="flex-direction:column"></div>
+
+      <hr>
+      <h3>Cómo se aprueba un módulo</h3>
+      <ul>
+        <li>Completar la actividad aplicada (con evidencia).</li>
+        <li>Lograr <strong>70%</strong> o más en el quiz.</li>
+        <li>Registrar una breve nota de evidencia y exportar reporte.</li>
+      </ul>
+
+      <div class="notice ok">
+        <strong>Docente:</strong> el reporte imprimible y el CSV permiten consolidar notas sin plataforma.
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="js/tracking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
